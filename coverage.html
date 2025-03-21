@@ -65,7 +65,7 @@
 				
 				<option value="file4">github.com/profe-ajedrez/obreron/v2/obreron.go (98.8%)</option>
 				
-				<option value="file5">github.com/profe-ajedrez/obreron/v2/select.go (100.0%)</option>
+				<option value="file5">github.com/profe-ajedrez/obreron/v2/select.go (98.8%)</option>
 				
 				<option value="file6">github.com/profe-ajedrez/obreron/v2/update.go (100.0%)</option>
 				
@@ -182,7 +182,7 @@ func (dst *DeleteStm) InArgs(value string, p ...any) *DeleteStm <span class="cov
 // Close releases the statement back to the pool.
 // After calling Close, the statement should not be used.
 func (dst *DeleteStm) Close() <span class="cov8" title="1">{
-        closeStament(dst.stament)
+        CloseStament(dst.stament)
 }</span>
 
 func (dst *DeleteStm) OrderBy(expr string, p ...any) *DeleteStm <span class="cov8" title="1">{
@@ -526,7 +526,7 @@ func posParams(i int, in *InsertStament, b *bytes.Buffer, buf []byte) <span clas
 
 // Close free resources used by the stament
 func (in *InsertStament) Close() <span class="cov8" title="1">{
-        closeStament(in.stament)
+        CloseStament(in.stament)
 }</span>
 </pre>
 		
@@ -546,7 +546,7 @@ var pool = &amp;sync.Pool{
         }</span>,
 }
 
-func closeStament(st *stament) <span class="cov8" title="1">{
+func CloseStament(st *stament) <span class="cov8" title="1">{
         if st == nil </span><span class="cov0" title="0">{
                 return
         }</span>
@@ -555,17 +555,15 @@ func closeStament(st *stament) <span class="cov8" title="1">{
                 st.p[i] = nil
         }</span>
 
-        <span class="cov8" title="1">st.p = st.p[:0]
-        st.s = st.s[:0]
+        <span class="cov8" title="1">st.p = make([]any, 0)
+        st.s = make([]segment, 0)
         st.lastPos = 0
         st.grouped = false
         st.firstCol = true
         st.whereAdded = false
         st.buff.Reset()
 
-        pool.Put(st)
-
-        st = nil</span>
+        pool.Put(st)</span>
 }
 
 type segment struct {
@@ -742,6 +740,10 @@ type SelectStm struct {
         *stament
 }
 
+func CloseSelect(s *SelectStm) <span class="cov0" title="0">{
+        CloseStament(s.stament)
+}</span>
+
 // Select Returns a select stament
 //
 // # Example
@@ -759,7 +761,7 @@ func Select() *SelectStm <span class="cov8" title="1">{
 
 // Close release the resources used by the stament
 func (st *SelectStm) Close() <span class="cov8" title="1">{
-        closeStament(st.stament)
+        CloseStament(st.stament)
 }</span>
 
 // Col adds a column to the select stament.
@@ -1310,7 +1312,7 @@ func (up *UpdateStm) InArgs(value string, p ...any) *UpdateStm <span class="cov8
 
 // Close frees up the resources used in the stament
 func (up *UpdateStm) Close() <span class="cov8" title="1">{
-        closeStament(up.stament)
+        CloseStament(up.stament)
 }</span>
 
 func (up *UpdateStm) OrderBy(expr string, p ...any) *UpdateStm <span class="cov8" title="1">{
