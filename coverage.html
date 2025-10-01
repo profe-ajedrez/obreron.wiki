@@ -67,7 +67,7 @@
 				
 				<option value="file5">github.com/profe-ajedrez/obreron/v2/select.go (98.8%)</option>
 				
-				<option value="file6">github.com/profe-ajedrez/obreron/v2/update.go (100.0%)</option>
+				<option value="file6">github.com/profe-ajedrez/obreron/v2/update.go (98.5%)</option>
 				
 				</select>
 			</div>
@@ -1136,6 +1136,10 @@ func Update(table string) *UpdateStm <span class="cov8" title="1">{
         d.firstCol = true
         d.add(updateS, "UPDATE", table)
         return d
+}</span>
+
+func CloseUpdate(s *UpdateStm) <span class="cov0" title="0">{
+        CloseStament(s.stament)
 }</span>
 
 // ColSelect is a helper method which provides a way to build an update (select ...) stament
