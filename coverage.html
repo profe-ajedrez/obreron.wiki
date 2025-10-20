@@ -63,7 +63,7 @@
 				
 				<option value="file3">github.com/profe-ajedrez/obreron/v2/insert.go (100.0%)</option>
 				
-				<option value="file4">github.com/profe-ajedrez/obreron/v2/obreron.go (96.2%)</option>
+				<option value="file4">github.com/profe-ajedrez/obreron/v2/obreron.go (96.4%)</option>
 				
 				<option value="file5">github.com/profe-ajedrez/obreron/v2/select.go (100.0%)</option>
 				
@@ -542,7 +542,7 @@ import (
 
 var pool = &amp;sync.Pool{
         New: func() interface{} <span class="cov8" title="1">{
-                return &amp;stament{grouped: false, firstCol: true, whereAdded: false, lastPos:0, buff: bytes.Buffer{}}
+                return &amp;stament{grouped: false, firstCol: true, whereAdded: false, lastPos: 0, buff: &amp;bytes.Buffer{}}
         }</span>,
 }
 
@@ -551,8 +551,18 @@ func CloseStament(st *stament) <span class="cov8" title="1">{
                 return
         }</span>
 
-        <span class="cov8" title="1">for i := range st.p </span><span class="cov8" title="1">{
+        <span class="cov8" title="1">resetStament(st)
+        st.buff.Reset()
+        pool.Put(st)</span>
+}
+
+func resetStament(st *stament) <span class="cov8" title="1">{
+        for i := range st.p </span><span class="cov8" title="1">{
                 st.p[i] = nil
+        }</span>
+
+        <span class="cov8" title="1">for i := range st.s </span><span class="cov8" title="1">{
+                st.s[i] = segment{}
         }</span>
 
         <span class="cov8" title="1">st.p = make([]any, 0)
@@ -560,10 +570,7 @@ func CloseStament(st *stament) <span class="cov8" title="1">{
         st.lastPos = 0
         st.grouped = false
         st.firstCol = true
-        st.whereAdded = false
-        st.buff.Reset()
-
-        pool.Put(st)</span>
+        st.whereAdded = false</span>
 }
 
 type segment struct {
@@ -573,7 +580,7 @@ type segment struct {
 type stament struct {
         s          []segment
         p          []any
-        buff       bytes.Buffer
+        buff       *bytes.Buffer
         lastPos    int
         whereAdded bool
         grouped    bool
@@ -1130,6 +1137,8 @@ type UpdateStm struct {
 //
 // r, err := db.Exec(query, p...)
 func Update(table string) *UpdateStm <span class="cov8" title="1">{
+        //d := upPool.Get().(*UpdateStm)
+        //d.stament = pool.Get().(*stament)
         d := &amp;UpdateStm{
                 stament: pool.Get().(*stament),
         }
