@@ -57,17 +57,13 @@
 				
 				<option value="file0">github.com/profe-ajedrez/obreron/v2/delete.go (100.0%)</option>
 				
-				<option value="file1">github.com/profe-ajedrez/obreron/v2/examples/delete/delete.go (0.0%)</option>
+				<option value="file1">github.com/profe-ajedrez/obreron/v2/insert.go (100.0%)</option>
 				
-				<option value="file2">github.com/profe-ajedrez/obreron/v2/examples/insert/insert.go (0.0%)</option>
+				<option value="file2">github.com/profe-ajedrez/obreron/v2/obreron.go (96.4%)</option>
 				
-				<option value="file3">github.com/profe-ajedrez/obreron/v2/insert.go (100.0%)</option>
+				<option value="file3">github.com/profe-ajedrez/obreron/v2/select.go (100.0%)</option>
 				
-				<option value="file4">github.com/profe-ajedrez/obreron/v2/obreron.go (96.4%)</option>
-				
-				<option value="file5">github.com/profe-ajedrez/obreron/v2/select.go (100.0%)</option>
-				
-				<option value="file6">github.com/profe-ajedrez/obreron/v2/update.go (98.5%)</option>
+				<option value="file4">github.com/profe-ajedrez/obreron/v2/update.go (98.5%)</option>
 				
 				</select>
 			</div>
@@ -89,6 +85,28 @@ type DeleteStm struct {
         *stament
 }
 
+// Delete initializes a new DeleteStm instance.
+//        fmt.Println("Simple Delete")
+//        q, p := v2.Delete().From("client").Build()
+//        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
+//        OUTPUT:
+//        query: DELETE FROM client
+//        params: []
+
+// Delete with conditions
+//
+//        fmt.Println("Delete With conditions")
+//        q, p = v2.Delete().From("client").
+//                Where("client_id = 100").
+//                And("estado_cliente = 0").
+//                Y().In("regime_cliente", "'G01','G02', ?", "'G03'").
+//                And("a").
+//                Build()
+//
+//        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
+//        OUTPUT:
+//        query: DELETE FROM client WHERE client_id = 100 AND estado_cliente = 0 AND regime_cliente IN ('G01','G02', ?) AND a
+//        params: ['G03']
 func Delete() *DeleteStm <span class="cov8" title="1">{
         d := &amp;DeleteStm{
                 stament: pool.Get().(*stament),
@@ -210,92 +228,7 @@ func (dst *DeleteStm) ClauseIf(cond bool, clause, expr string, p ...any) *Delete
 }
 </pre>
 		
-		<pre class="file" id="file1" style="display: none">package main
-
-import (
-        "fmt"
-
-        v2 "github.com/profe-ajedrez/obreron/v2"
-)
-
-func main() <span class="cov0" title="0">{
-        // Simple delete
-        fmt.Println("Simple Delete")
-        q, p := v2.Delete().From("client").Build()
-        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
-        //        OUTPUT:
-        //        query: DELETE FROM client
-        //        params: []
-
-        // Delete with conditions
-        fmt.Println("Delete With conditions")
-        q, p = v2.Delete().From("client").
-                Where("client_id = 100").
-                And("estado_cliente = 0").
-                Y().In("regime_cliente", "'G01','G02', ?", "'G03'").
-                And("a").
-                Build()
-
-        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
-        //        OUTPUT:
-        //        query: DELETE FROM client WHERE client_id = 100 AND estado_cliente = 0 AND regime_cliente IN ('G01','G02', ?) AND a
-        //        params: ['G03']
-}</span>
-</pre>
-		
-		<pre class="file" id="file2" style="display: none">package main
-
-import (
-        "fmt"
-
-        v2 "github.com/profe-ajedrez/obreron/v2"
-)
-
-func main() <span class="cov0" title="0">{
-        // Simple Insert
-        fmt.Println("Simple Insert")
-        q, p := v2.Insert().
-                Into("client").
-                Col("name, mail", "some name", "somemail@mail.net").
-                Build()
-        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
-        //        OUTPUT:
-        //        qquery: INSERT INTO client ( name, mail ) VALUES ( ?,? )
-        //        nparams: [some name somemail@mail.net]
-
-        // Conditional insert
-        fmt.Println("Conditional Insert")
-        name := ""
-        mail := "somemail@mail.net"
-
-        q, p = v2.Insert().
-                Into("client").
-                ColIf(len(name) &gt; 0, "name", name).
-                ColIf(len(mail) &gt; 0, "mail", mail).
-                Build()
-        fmt.Printf("query: %s \nparams: %v\n\n", q, p)
-        //        OUTPUT:
-        //        query: INSERT INTO client ( mail ) VALUES ( ? )
-        //        params: [somemail@mail.net]
-
-        // Insert Select
-        fmt.Println("Insert Select")
-        q, p = v2.Insert().
-                Into("courses").
-                ColSelect("name, location, gid",
-                        v2.Select().
-                                Col("name, location, 1").
-                                From("courses").
-                                Where("cid = 2"),
-                ).Build()
-        fmt.Printf("query: %s \nparams: %v\n", q, p)
-        //        OUTPUT
-        //        query: INSERT INTO courses ( name, location, gid ) SELECT name, location, 1 FROM courses WHERE cid = 2
-        //        params: []
-}</span>
-</pre>
-		
-		<pre class="file" id="file3" style="display: none">package obreron
+		<pre class="file" id="file1" style="display: none">package obreron
 
 import (
         "bytes"
@@ -530,7 +463,7 @@ func (in *InsertStament) Close() <span class="cov8" title="1">{
 }</span>
 </pre>
 		
-		<pre class="file" id="file4" style="display: none">package obreron
+		<pre class="file" id="file2" style="display: none">package obreron
 
 import (
         "bytes"
@@ -739,7 +672,7 @@ const (
 )
 </pre>
 		
-		<pre class="file" id="file5" style="display: none">// Package obreron provides a simple, fast and cheap query builder
+		<pre class="file" id="file3" style="display: none">// Package obreron provides a simple, fast and cheap query builder
 package obreron
 
 // SelectStm is a select stament
@@ -1120,7 +1053,7 @@ func (st *SelectStm) ClauseIf(cond bool, clause, expr string, p ...any) *SelectS
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package obreron
+		<pre class="file" id="file4" style="display: none">package obreron
 
 // UpdateStm represents an update stament
 type UpdateStm struct {
